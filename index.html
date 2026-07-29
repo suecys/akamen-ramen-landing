@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKAMEN 아카멘 | 라멘 프랜차이즈 가맹 모집</title>
+<meta name="description" content="아카멘 라멘 프랜차이즈 가맹 모집 - 매출 실적, 지점 소개, 가맹 문의">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 고정 배경: 라멘 그릇 (히어로 → 스크롤 배경으로 전환) -->
+<div class="fixed-bg" id="fixedBg">
+  <div class="bg-overlay" id="bgOverlay"></div>
+  <div class="bowl-wrap" id="bowlWrap">
+    <svg id="ramenSvg" viewBox="0 0 600 680" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="broth" cx="42%" cy="38%" r="70%">
+          <stop offset="0%" stop-color="#2b2b2b"/>
+          <stop offset="55%" stop-color="#161616"/>
+          <stop offset="100%" stop-color="#050505"/>
+        </radialGradient>
+        <radialGradient id="rim" cx="50%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="75%" stop-color="#f1efec"/>
+          <stop offset="100%" stop-color="#d9d5d0"/>
+        </radialGradient>
+        <linearGradient id="chashu" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e6203f"/>
+          <stop offset="100%" stop-color="#7c0d1e"/>
+        </linearGradient>
+        <linearGradient id="chili" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff2d42"/>
+          <stop offset="100%" stop-color="#b30f24"/>
+        </linearGradient>
+        <radialGradient id="noodleBed" cx="42%" cy="38%" r="65%">
+          <stop offset="0%" stop-color="#fbf6ea"/>
+          <stop offset="60%" stop-color="#f1e6d0"/>
+          <stop offset="100%" stop-color="#ddccaa"/>
+        </radialGradient>
+      </defs>
+
+      <!-- steam -->
+      <g class="steam" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.35">
+        <path d="M230,95 C210,70 250,55 235,25" />
+        <path d="M300,85 C280,60 320,45 305,15" />
+        <path d="M370,95 C350,70 390,55 375,25" />
+      </g>
+
+      <!-- bowl rim -->
+      <circle cx="300" cy="380" r="272" fill="url(#rim)"/>
+      <circle cx="300" cy="380" r="272" fill="none" stroke="#c9c4bd" stroke-width="2"/>
+      <!-- inner wall shadow -->
+      <circle cx="300" cy="380" r="250" fill="#e7e3dd"/>
+      <!-- broth -->
+      <circle cx="300" cy="380" r="232" fill="url(#broth)"/>
+
+      <!-- subtle chili oil accent -->
+      <path d="M175,520 C205,502 240,512 250,538 C258,560 232,578 205,568 C180,558 155,536 175,520 Z" fill="#e2142e" opacity="0.35"/>
+
+      <!-- noodle nest (soft mound + subtle strand hints) -->
+      <ellipse cx="300" cy="386" rx="178" ry="136" fill="url(#noodleBed)"/>
+      <g stroke="#d9c9a8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45">
+        <path d="M230,340 Q265,322 302,345"/>
+        <path d="M355,415 Q322,432 288,415"/>
+        <path d="M270,438 Q298,455 322,432"/>
+        <path d="M335,338 Q312,320 278,332"/>
+      </g>
+
+      <!-- toppings ring (evenly spaced, non-overlapping) -->
+
+      <!-- nori : 0deg -->
+      <rect x="403" y="330" width="24" height="100" rx="4" fill="#0c0c0c" transform="rotate(-8 415 380)"/>
+
+      <!-- chashu A : 60deg -->
+      <g transform="rotate(18 357 480)">
+        <rect x="311" y="458" width="92" height="44" rx="9" fill="url(#chashu)"/>
+        <path d="M321,470 h72 M321,483 h72 M321,496 h72" stroke="#ffffff" stroke-width="2.5" opacity="0.5"/>
+      </g>
+
+      <!-- egg A : 120deg -->
+      <g>
+        <ellipse cx="242" cy="480" rx="36" ry="31" fill="#faf6ee" stroke="#ddd6c9" stroke-width="2"/>
+        <ellipse cx="242" cy="480" rx="13" ry="12" fill="url(#chili)"/>
+      </g>
+
+      <!-- chashu B : 180deg -->
+      <g transform="rotate(-14 185 380)">
+        <rect x="139" y="358" width="92" height="44" rx="9" fill="url(#chashu)"/>
+        <path d="M149,370 h72 M149,383 h72 M149,396 h72" stroke="#ffffff" stroke-width="2.5" opacity="0.5"/>
+      </g>
+
+      <!-- egg B : 240deg -->
+      <g>
+        <ellipse cx="242" cy="280" rx="36" ry="31" fill="#faf6ee" stroke="#ddd6c9" stroke-width="2"/>
+        <ellipse cx="242" cy="280" rx="13" ry="12" fill="url(#chili)"/>
+      </g>
+
+      <!-- chili ring garnish : 300deg -->
+      <g>
+        <circle cx="357" cy="280" r="17" fill="none" stroke="url(#chili)" stroke-width="7"/>
+        <circle cx="352" cy="275" r="2.4" fill="#faf6ee"/>
+        <circle cx="361" cy="273" r="2.2" fill="#faf6ee"/>
+        <circle cx="363" cy="284" r="2.2" fill="#faf6ee"/>
+        <circle cx="352" cy="286" r="2.2" fill="#faf6ee"/>
+      </g>
+
+      <!-- scallion + sesame accents (kept close to the nest, not scattered) -->
+      <g fill="#ffffff" opacity="0.9">
+        <ellipse cx="272" cy="350" rx="11" ry="3.6" transform="rotate(25 272 350)"/>
+        <ellipse cx="330" cy="358" rx="10" ry="3.4" transform="rotate(-20 330 358)"/>
+        <ellipse cx="278" cy="412" rx="10" ry="3.4" transform="rotate(55 278 412)"/>
+        <ellipse cx="322" cy="405" rx="10" ry="3.4" transform="rotate(-45 322 405)"/>
+      </g>
+      <g>
+        <circle cx="300" cy="345" r="3.6" fill="#f6f2ea"/>
+        <circle cx="335" cy="390" r="3.6" fill="#f6f2ea"/>
+        <circle cx="268" cy="390" r="3.8" fill="#e2142e"/>
+        <circle cx="305" cy="415" r="3.6" fill="#e2142e"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#top" class="logo">AKAMEN<span>아카멘</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#brand">브랜드</a>
+      <a href="#sales">매출 실적</a>
+      <a href="#stores">지점 소개</a>
+      <a href="#contact">문의하기</a>
+    </nav>
+    <a href="#contact" class="btn btn-red btn-sm header-cta">가맹 문의</a>
+    <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">RAMEN FRANCHISE · 2026 가맹점 모집</p>
+      <h1>당신의 성공에<br><em>불을 지피다</em></h1>
+      <p class="hero-sub">진하게 우려낸 육수 한 그릇, 아카멘이 증명하는 매출과 브랜드 파워로<br class="br-pc"> 확실한 창업을 시작하세요.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-red">가맹 문의하기</a>
+        <a href="#sales" class="btn btn-outline">매출 실적 보기</a>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 브랜드 스트립 -->
+  <section class="brand-strip" id="brand">
+    <div class="strip-inner">
+      <div class="strip-item">
+        <strong>48</strong>
+        <span>전국 가맹점</span>
+      </div>
+      <div class="strip-item">
+        <strong>96<small>%</small></strong>
+        <span>가맹점 재계약률</span>
+      </div>
+      <div class="strip-item">
+        <strong>14</strong>
+        <span>평균 회수기간(개월)</span>
+      </div>
+      <div class="strip-item">
+        <strong>4.8</strong>
+        <span>가맹점주 만족도</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 매출 실적 -->
+  <section class="section sales" id="sales">
+    <div class="section-inner">
+      <p class="section-label">PERFORMANCE</p>
+      <h2>숫자로 증명하는<br>아카멘의 매출 경쟁력</h2>
+      <p class="section-desc">화려한 말보다 확실한 숫자. 아카멘 가맹점의 실제 운영 데이터를 투명하게 공개합니다.</p>
+
+      <div class="stat-grid">
+        <div class="stat-card reveal">
+          <span class="stat-num" data-count="5200">0</span>
+          <span class="stat-unit">만원</span>
+          <p>가맹점 평균 월 매출</p>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-num" data-count="27">0</span>
+          <span class="stat-unit">%</span>
+          <p>최근 3년 연평균 성장률</p>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-num" data-count="32">0</span>
+          <span class="stat-unit">%</span>
+          <p>가맹점 평균 영업이익률</p>
+        </div>
+        <div class="stat-card reveal">
+          <span class="stat-num" data-count="96">0</span>
+          <span class="stat-unit">%</span>
+          <p>가맹점 재계약률</p>
+        </div>
+      </div>
+
+      <div class="growth-panel reveal">
+        <h3>연도별 가맹점 평균 매출 성장</h3>
+        <div class="growth-bars">
+          <div class="growth-row">
+            <span class="growth-year">2023</span>
+            <div class="growth-track"><div class="growth-fill" style="--w:58%">3,780만원</div></div>
+          </div>
+          <div class="growth-row">
+            <span class="growth-year">2024</span>
+            <div class="growth-track"><div class="growth-fill" style="--w:74%">4,520만원</div></div>
+          </div>
+          <div class="growth-row">
+            <span class="growth-year">2025</span>
+            <div class="growth-track"><div class="growth-fill" style="--w:88%">4,910만원</div></div>
+          </div>
+          <div class="growth-row">
+            <span class="growth-year">2026</span>
+            <div class="growth-track"><div class="growth-fill" style="--w:100%">5,200만원</div></div>
+          </div>
+        </div>
+        <p class="growth-note">* 2026년은 상반기 기준 환산치이며, 매출은 상권·매장 규모에 따라 상이할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 지점 소개 -->
+  <section class="section stores" id="stores">
+    <div class="section-inner">
+      <p class="section-label">OUR STORES</p>
+      <h2>전국으로 확장 중인<br>아카멘 지점</h2>
+      <p class="section-desc">서울부터 부산까지, 아카멘은 지역 상권에 맞춘 매장 전략으로 빠르게 성장하고 있습니다.</p>
+
+      <div class="store-grid">
+        <article class="store-card reveal">
+          <div class="store-thumb store-thumb-1"><span>강남 본점</span></div>
+          <div class="store-body">
+            <h3>강남점</h3>
+            <p>서울 강남구 · 2022년 오픈</p>
+            <p class="store-tag">플래그십 매장 · 33평</p>
+          </div>
+        </article>
+        <article class="store-card reveal">
+          <div class="store-thumb store-thumb-2"><span>홍대점</span></div>
+          <div class="store-body">
+            <h3>홍대점</h3>
+            <p>서울 마포구 · 2023년 오픈</p>
+            <p class="store-tag">유동인구 상권 · 25평</p>
+          </div>
+        </article>
+        <article class="store-card reveal">
+          <div class="store-thumb store-thumb-3"><span>해운대점</span></div>
+          <div class="store-body">
+            <h3>부산 해운대점</h3>
+            <p>부산 해운대구 · 2023년 오픈</p>
+            <p class="store-tag">관광 상권 · 28평</p>
+          </div>
+        </article>
+        <article class="store-card reveal">
+          <div class="store-thumb store-thumb-4"><span>동성로점</span></div>
+          <div class="store-body">
+            <h3>대구 동성로점</h3>
+            <p>대구 중구 · 2024년 오픈</p>
+            <p class="store-tag">번화가 상권 · 22평</p>
+          </div>
+        </article>
+        <article class="store-card reveal">
+          <div class="store-thumb store-thumb-5"><span>판교점</span></div>
+          <div class="store-body">
+            <h3>판교점</h3>
+            <p>경기 성남시 · 2025년 오픈</p>
+            <p class="store-tag">오피스 상권 · 30평</p>
+          </div>
+        </article>
+        <article class="store-card reveal">
+          <div class="store-thumb store-thumb-6"><span>대전점</span></div>
+          <div class="store-body">
+            <h3>대전 둔산점</h3>
+            <p>대전 서구 · 2025년 오픈</p>
+            <p class="store-tag">주거 상권 · 26평</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문의하기 -->
+  <section class="section contact" id="contact">
+    <div class="section-inner">
+      <p class="section-label">CONTACT</p>
+      <h2>아카멘과 함께<br>새로운 시작을 준비하세요</h2>
+      <p class="section-desc">가맹 상담은 영업일 기준 1~2일 내로 담당자가 순차적으로 연락드립니다.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <div class="info-row">
+            <h4>전화 문의</h4>
+            <p>1588-0000 (평일 09:00 - 18:00)</p>
+          </div>
+          <div class="info-row">
+            <h4>이메일</h4>
+            <p>franchise@akamen.co.kr</p>
+          </div>
+          <div class="info-row">
+            <h4>본사 주소</h4>
+            <p>서울특별시 강남구 테헤란로 123, 아카멘타워 7층</p>
+          </div>
+          <div class="info-row">
+            <h4>가맹 절차</h4>
+            <p>상담 신청 → 사업설명회 → 상권분석 → 계약 → 매장 오픈</p>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="name">이름 <span>*</span></label>
+            <input type="text" id="name" name="name" required placeholder="홍길동">
+          </div>
+          <div class="form-row">
+            <label for="phone">연락처 <span>*</span></label>
+            <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000">
+          </div>
+          <div class="form-row">
+            <label for="region">희망 창업 지역</label>
+            <input type="text" id="region" name="region" placeholder="예: 서울 강남구">
+          </div>
+          <div class="form-row">
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" rows="4" placeholder="창업 예산, 상권, 궁금하신 점 등을 남겨주세요."></textarea>
+          </div>
+          <label class="checkbox-row">
+            <input type="checkbox" id="agree" name="agree" required>
+            <span>개인정보 수집 및 이용에 동의합니다. <span>*</span></span>
+          </label>
+          <button type="submit" class="btn btn-red btn-block">가맹 상담 신청하기</button>
+          <p class="form-success" id="formSuccess">문의가 정상적으로 접수되었습니다. 담당자가 빠르게 연락드리겠습니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">AKAMEN <span>아카멘</span></div>
+      <p>주식회사 아카멘 · 대표 김라멘 · 사업자등록번호 000-00-00000</p>
+      <p>서울특별시 강남구 테헤란로 123, 아카멘타워 7층 · franchise@akamen.co.kr · 1588-0000</p>
+      <p class="copyright">&copy; 2026 AKAMEN. All rights reserved.</p>
+    </div>
+  </footer>
+
+</main>
+
+<button id="toTop" class="to-top" aria-label="맨 위로 이동">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"/>
+    <path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
